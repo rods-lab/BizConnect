@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#070b18">
+    <meta name="description" content="Access BizConnect, explore business applications, and discover digital learning resources.">
+    <meta name="author" content="Rodel Nieves">
+
+    <title>Sign In | BizConnect</title>
+
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #070b18;
+            color: #f5f7ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 53% 47%;
+            overflow: hidden;
+        }
+
+        /* LEFT ARTWORK PANEL */
+
+        .visual-panel {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 35px 50px;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(5,10,28,.15),
+                    rgba(5,10,28,.35) 45%,
+                    rgba(5,10,28,.96)
+                ),
+                url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=90")
+                center / cover no-repeat;
+        }
+
+        .visual-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(29,210,255,.12), transparent 45%),
+                linear-gradient(315deg, rgba(147,76,255,.2), transparent 55%);
+            pointer-events: none;
+        }
+
+        .visual-panel > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* BRAND */
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border: 2px solid #27e5ee;
+            border-radius: 12px;
+            color: #27e5ee;
+            font-size: 27px;
+            box-shadow: 0 0 25px rgba(39,229,238,.3);
+        }
+
+        .login-brand > span:last-child span {
+            color: #27e5ee;
+        }
+
+        /* LEFT CONTENT */
+
+        .visual-content {
+            max-width: 580px;
+            margin-bottom: 20px;
+        }
+
+        .visual-tag {
+            color: #40e9f2;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .visual-content h1 {
+            font-size: clamp(40px, 5vw, 67px);
+            line-height: 1.05;
+            letter-spacing: -3px;
+            margin: 0 0 22px;
+            text-transform: uppercase;
+        }
+
+        .visual-content h1 span {
+            display: block;
+            color: transparent;
+            background: linear-gradient(90deg,#36e9ed,#9a71ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .visual-content p {
+            max-width: 470px;
+            color: #d0d9ee;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* FEATURES */
+
+        .visual-features {
+            display: flex;
+            gap: 25px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .visual-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 1px solid rgba(255,255,255,.3);
+            padding-left: 14px;
+        }
+
+        .visual-feature .symbol {
+            color: #37e9ed;
+            font-size: 24px;
+        }
+
+        .visual-feature strong {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* RIGHT LOGIN PANEL */
+
+        .form-panel {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 45px clamp(28px, 6vw, 100px);
+            position: relative;
+            background:
+                radial-gradient(circle at 100% 0%,rgba(100,65,200,.12),transparent 35%),
+                #080d1b;
+        }
+
+        .back-home {
+            position: absolute;
+            top: 35px;
+            right: 45px;
+            color: #c3cde0;
+            text-decoration: none;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .back-home:hover {
+            color: #37e9ed;
+        }
+
+        /* FORM HEADER */
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading small {
+            color: #35e6ed;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+
+        .form-heading h2 {
+            margin: 15px 0 10px;
+            font-size: clamp(30px, 3vw, 43px);
+            letter-spacing: -1.5px;
+        }
+
+        .form-heading p {
+            color: #9caac3;
+            font-size: 13px;
+        }
+
+        /* TABS */
+
+        .login-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,.13);
+        }
+
+        .login-tabs button {
+            padding: 15px 10px;
+            border: none;
+            border-bottom: 3px solid transparent;
+            background: transparent;
+            color: #9caac3;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .login-tabs button.active {
+            color: #37e9ed;
+            border-bottom-color: #37e9ed;
+        }
+
+        .login-tabs button:hover {
+            color: white;
+        }
+
+        /* INPUTS */
+
+        .login-form label {
+            display: block;
+            margin-bottom: 9px;
+            color: #d9e1f2;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .input-wrap {
+            margin-bottom: 22px;
+        }
+
+        .login-form input:not([type="checkbox"]) {
+            width: 100%;
+            height: 51px;
+            padding: 0 16px;
+            outline: none;
+            border: 1px solid #29334e;
+            border-radius: 10px;
+            color: white;
+            background: rgba(255,255,255,.045);
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .login-form input::placeholder {
+            color: #687691;
+        }
+
+        .login-form input:focus {
+            border-color: #37e9ed;
+            box-shadow: 0 0 0 3px rgba(55,233,237,.09);
+        }
+
+        /* PASSWORD */
+
+        .password-field {
+            display: flex;
+            align-items: center;
+            border: 1px solid #29334e;
+            border-radius: 10px;
+            background: rgba(255,255,255,.045);
+            transition: .3s;
+        }
+
+        .password-field:focus-within {
+            border-color: #37e9ed;
+            box-shadow: 0 0 0 3px rgba(55,233,237,.09);
+        }
+
+        .password-field input {
+            flex: 1;
+            min-width: 0;
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .password-field button {
+            flex-shrink: 0;
+            margin-right: 10px;
+            padding: 8px 11px;
+            border: 1px solid rgba(55,233,237,.2);
+            border-radius: 7px;
+            background: rgba(55,233,237,.08);
+            color: #37e9ed;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* REMEMBER / FORGOT */
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 5px 0 25px;
+        }
+
+        .remember-option {
+            display: flex !important;
+            align-items: center;
+            gap: 8px;
+            color: #c1cbe0 !important;
+            font-size: 11px !important;
+            margin: 0 !important;
+        }
+
+        .remember-option input {
+            accent-color: #37e9ed;
+        }
+
+        .forgot-link {
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: #37e9ed;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .forgot-link:hover {
+            color: white;
+        }
+
+        /* MAIN BUTTON */
+
+        .login-submit {
+            width: 100%;
+            min-height: 53px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(100deg,#27e5e8,#518df5,#a65df1);
+            color: #07101c;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .login-submit span {
+            font-size: 19px;
+            transition: .3s;
+        }
+
+        .login-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(54,204,255,.25);
+        }
+
+        .login-submit:hover span {
+            transform: translateX(5px);
+        }
+
+        /* DEMO NOTICE */
+
+        .demo-divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0 18px;
+            color: #7785a2;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+
+        .demo-divider::before,
+        .demo-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #29334e;
+        }
+
+        .demo-notice {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px;
+            border: 1px solid #26334d;
+            border-radius: 12px;
+            background: rgba(255,255,255,.035);
+            color: #aab8d1;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .demo-notice > span {
+            color: #48dff1;
+            font-size: 22px;
+        }
+
+        .form-message {
+            color: #48e4df;
+            font-size: 12px;
+            line-height: 1.6;
+            min-height: 18px;
+        }
+
+        .form-panel footer {
+            margin-top: 35px;
+            color: #74819c;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .login-form[hidden] {
+            display: none !important;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+
+            .login-page {
+                grid-template-columns: 45% 55%;
+            }
+
+            .visual-panel {
+                padding: 30px;
+            }
+
+            .visual-features {
+                gap: 12px;
+            }
+
+            .visual-feature {
+                padding-left: 9px;
+            }
+
+            .form-panel {
+                padding: 35px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .login-page {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .visual-panel {
+                min-height: 390px;
+                padding: 25px;
+            }
+
+            .visual-content {
+                margin-top: 90px;
+            }
+
+            .visual-content h1 {
+                font-size: 43px;
+            }
+
+            .visual-features {
+                margin-top: 20px;
+            }
+
+            .visual-feature {
+                gap: 6px;
+            }
+
+            .form-panel {
+                min-height: auto;
+                padding: 65px 25px 40px;
+            }
+
+            .back-home {
+                top: 25px;
+                right: 25px;
+            }
+
+        }
+
+        @media (max-width: 400px) {
+
+            .visual-panel {
+                min-height: 350px;
+            }
+
+            .visual-content h1 {
+                font-size: 35px;
+            }
+
+            .visual-features {
+                gap: 10px;
+            }
+
+            .visual-feature strong {
+                font-size: 10px;
+            }
+
+            .form-panel {
+                padding: 60px 20px 35px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <!-- ======================================
+             LEFT SIDE: ARTWORK
+        ======================================= -->
+
+        <section class="visual-panel">
+
+            <a href="index.html" class="login-brand">
+
+                <span class="brand-icon">B</span>
+
+                <span>Biz<span>Connect</span></span>
+
+            </a>
+
+
+            <div class="visual-content">
+
+                <div class="visual-tag">
+                    WELCOME TO BIZCONNECT
+                </div>
+
+                <h1>
+                    Your digital workspace starts
+                    <span>here.</span>
+                </h1>
+
+                <p>
+                    Discover business applications, explore learning resources,
+                    and experience a connected digital workspace.
+                </p>
+
+
+                <div class="visual-features">
+
+                    <div class="visual-feature">
+                        <span class="symbol">✧</span>
+                        <strong>
+                            Explore<br>Digital Tools
+                        </strong>
+                    </div>
+
+                    <div class="visual-feature">
+                        <span class="symbol">◈</span>
+                        <strong>
+                            Learn<br>New Skills
+                        </strong>
+                    </div>
+
+                    <div class="visual-feature">
+                        <span class="symbol">◎</span>
+                        <strong>
+                            Stay<br>Connected
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             RIGHT SIDE: LOGIN FORM
+        ======================================= -->
+
+        <main class="form-panel">
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+
+            <div class="form-heading">
+
+                <small>YOUR ACCOUNT</small>
+
+                <h2 id="formTitle">Welcome back</h2>
+
+                <p id="formDescription">
+                    Sign in to continue to BizConnect.
+                </p>
+
+            </div>
+
+
+            <!-- TABS -->
+
+            <div class="login-tabs">
+
+                <button
+                    type="button"
+                    class="active"
+                    id="showLogin"
+                    aria-controls="loginForm"
+                    aria-selected="true"
+                >
+                    Sign In
+                </button>
+
+                <button
+                    type="button"
+                    id="showRegister"
+                    aria-controls="registerForm"
+                    aria-selected="false"
+                >
+                    Create Account
+                </button>
+
+            </div>
+
+
+            <!-- SIGN IN FORM -->
+
+            <form
+                class="login-form"
+                data-login-form
+                id="loginForm"
+            >
+
+                <div class="input-wrap">
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-wrap">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            data-toggle-password
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-options">
+
+                    <label class="remember-option">
+
+                        <input
+                            type="checkbox"
+                            name="remember"
+                        >
+
+                        Remember me
+
+                    </label>
+
+                    <button
+                        type="button"
+                        class="forgot-link"
+                        id="forgotPassword"
+                    >
+                        Forgot password?
+                    </button>
+
+                </div>
+
+
+                <button type="submit" class="login-submit">
+                    Sign In <span>→</span>
+                </button>
+
+                <p
+                    class="form-message"
+                    id="loginMessage"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+
+            <!-- CREATE ACCOUNT FORM -->
+
+            <form
+                class="login-form"
+                data-register-form
+                id="registerForm"
+                hidden
+            >
+
+                <div class="input-wrap">
+
+                    <label for="registerName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        minlength="2"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-wrap">
+
+                    <label for="registerEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-wrap">
+
+                    <label for="registerPassword">
+                        Create Password
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            name="password"
+                            placeholder="Create a password"
+                            minlength="6"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            data-toggle-password
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-submit">
+                    Create Account <span>→</span>
+                </button>
+
+                <p
+                    class="form-message"
+                    id="registerMessage"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+
+            <!-- DEMO NOTICE -->
+
+            <div class="demo-divider">
+                <span>DEMO PROJECT</span>
+            </div>
+
+
+            <div class="demo-notice">
+
+                <span>ⓘ</span>
+
+                <div>
+                    BizConnect is a student-developed website.
+                    Account actions are demonstrations only.
+                </div>
+
+            </div>
+
+
+            <footer>
+                © <span data-current-year></span> BizConnect.
+                Created by Rodel Nieves.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+
+    <!-- LOGIN TAB INTERACTIONS -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const loginTab =
+                document.getElementById("showLogin");
+
+            const registerTab =
+                document.getElementById("showRegister");
+
+            const loginForm =
+                document.getElementById("loginForm");
+
+            const registerForm =
+                document.getElementById("registerForm");
+
+            const title =
+                document.getElementById("formTitle");
+
+            const description =
+                document.getElementById("formDescription");
+
+
+            function showLogin() {
+
+                loginForm.hidden = false;
+                registerForm.hidden = true;
+
+                loginTab.classList.add("active");
+                registerTab.classList.remove("active");
+
+                loginTab.setAttribute("aria-selected", "true");
+                registerTab.setAttribute("aria-selected", "false");
+
+                title.textContent = "Welcome back";
+
+                description.textContent =
+                    "Sign in to continue to BizConnect.";
+
+            }
+
+
+            function showRegister() {
+
+                loginForm.hidden = true;
+                registerForm.hidden = false;
+
+                registerTab.classList.add("active");
+                loginTab.classList.remove("active");
+
+                registerTab.setAttribute("aria-selected", "true");
+                loginTab.setAttribute("aria-selected", "false");
+
+                title.textContent = "Create your account";
+
+                description.textContent =
+                    "Join the BizConnect experience.";
+
+            }
+
+
+            loginTab.addEventListener("click", showLogin);
+
+            registerTab.addEventListener("click", showRegister);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
