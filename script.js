@@ -1,7 +1,7 @@
 
 /* =========================================================
    BIZCONNECT 2.0 — PREMIUM INTERACTIVE SYSTEM
-   Navigation | Digital Sound | Animations | User Interface
+   PWA | Navigation | Digital Sound | Animations | UI
    Created by Rodel Nieves
 ========================================================= */
 
@@ -22,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================================
     // 2. PREMIUM DIGITAL SOUND ENGINE
-    // Digital whoosh + soft electronic click
     // ==========================================
 
     const SOUND_STORAGE_KEY = "bizconnectSoundEnabled";
@@ -30,8 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let soundEnabled = true;
     let audioContext = null;
     let noiseBuffer = null;
-
-    // Load saved sound preference safely
 
     try {
         const savedPreference = localStorage.getItem(
@@ -49,31 +46,22 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-
-    // Save sound preference safely
-
     const saveSoundPreference = () => {
 
         try {
-
             localStorage.setItem(
                 SOUND_STORAGE_KEY,
                 String(soundEnabled)
             );
 
         } catch (error) {
-
             console.warn(
                 "BizConnect could not save sound preference:",
                 error
             );
-
         }
 
     };
-
-
-    // Create audio context
 
     const getAudioContext = () => {
 
@@ -90,8 +78,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         audioContext = new AudioContextClass();
-
-        // Create short noise buffer for airy whoosh
 
         const bufferLength = Math.floor(
             audioContext.sampleRate * 0.16
@@ -113,9 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     };
 
-
-    // Play premium digital sound
-
     const playClickSound = async (type = "button") => {
 
         if (!soundEnabled) return;
@@ -126,8 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!context) return;
 
-            // Resume audio after user interaction
-
             if (context.state !== "running") {
                 await context.resume();
             }
@@ -137,9 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const now = context.currentTime;
-
             const isLink = type === "link";
-
             const masterVolume = isLink ? 0.65 : 0.8;
 
             const master = context.createGain();
@@ -151,10 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             master.connect(context.destination);
 
-
-            // --------------------------------------
-            // A. AIRY DIGITAL WHOOSH
-            // --------------------------------------
+            // AIRY DIGITAL WHOOSH
 
             const whoosh = context.createBufferSource();
 
@@ -200,10 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
             whoosh.start(now);
             whoosh.stop(now + 0.15);
 
-
-            // --------------------------------------
-            // B. DIGITAL FREQUENCY SWEEP
-            // --------------------------------------
+            // DIGITAL FREQUENCY SWEEP
 
             const sweep = context.createOscillator();
 
@@ -242,10 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
             sweep.start(now);
             sweep.stop(now + 0.13);
 
-
-            // --------------------------------------
-            // C. SOFT DIGITAL CLICK
-            // --------------------------------------
+            // SOFT DIGITAL CLICK
 
             const click = context.createOscillator();
 
@@ -318,9 +288,6 @@ document.addEventListener("DOMContentLoaded", () => {
             : "Turn interface sounds on"
     );
 
-
-    // Update sound button appearance
-
     const updateSoundToggle = () => {
 
         soundToggle.textContent = soundEnabled
@@ -350,9 +317,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.appendChild(soundToggle);
 
-
-    // Handle sound toggle
-
     soundToggle.addEventListener("click", async () => {
 
         soundEnabled = !soundEnabled;
@@ -360,8 +324,6 @@ document.addEventListener("DOMContentLoaded", () => {
         saveSoundPreference();
 
         updateSoundToggle();
-
-        // Play a sound only when turning sound ON
 
         if (soundEnabled) {
             await playClickSound("button");
@@ -389,8 +351,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (interactiveElement.disabled) return;
 
-        // Sound toggle handles its own sound
-
         if (interactiveElement === soundToggle) return;
 
         const isLink =
@@ -405,7 +365,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================================
     // 5. MOBILE NAVIGATION
-    // Supports both navigation structures
     // ==========================================
 
     const menuToggle =
@@ -434,7 +393,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         };
 
-
         menuToggle.addEventListener("click", event => {
 
             event.stopPropagation();
@@ -456,13 +414,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-
         navLinks.querySelectorAll("a").forEach(link => {
-
             link.addEventListener("click", closeMenu);
-
         });
-
 
         document.addEventListener("click", event => {
 
@@ -477,7 +431,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         });
-
 
         document.addEventListener("keydown", event => {
 
@@ -727,7 +680,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     document.querySelectorAll(
         "[data-forgot-password]"
     ).forEach(button => {
@@ -781,7 +733,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
-    // 14. PAGE INITIALIZATION
+    // 14. REGISTER PROGRESSIVE WEB APP
+    // ==========================================
+
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener("load", () => {
+
+            navigator.serviceWorker.register(
+                "./service-worker.js"
+            )
+            .then(registration => {
+
+                console.log(
+                    "BizConnect PWA service worker registered:",
+                    registration.scope
+                );
+
+            })
+            .catch(error => {
+
+                console.error(
+                    "BizConnect service worker registration failed:",
+                    error
+                );
+
+            });
+
+        });
+
+    } else {
+
+        console.warn(
+            "This browser does not support service workers."
+        );
+
+    }
+
+
+    // ==========================================
+    // 15. PAGE INITIALIZATION
     // ==========================================
 
     document.body.classList.add("page-ready");
